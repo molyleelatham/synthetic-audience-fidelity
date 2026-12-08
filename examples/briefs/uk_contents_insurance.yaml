@@ -1,0 +1,53 @@
+client: Harbour & Co.
+product: UK contents insurance, worked example
+disclaimer: >
+  Worked example, not a client engagement. Harbour & Co. is fictional.
+  Unless the provider line names a real model, the scores are the mock
+  respondent and are not a measurement of UK demand.
+audience:
+  name: England and Wales adults (Census 2021)
+  population: uk_ons_2021_adults
+  n_personas: 600
+  seed: 11
+messages:
+  - id: price
+    name: Price and speed
+    text: >
+      Contents cover from £6 a month. No paperwork and no home visit.
+      A quote takes about two minutes.
+  - id: claims
+    name: Someone picks up
+    text: >
+      If a pipe bursts on a Sunday, you are not filling in a form alone.
+      Harbour & Co. contents cover, with a UK claims team that picks up.
+  - id: belongings
+    name: The actual things
+    text: >
+      The laptop, your mother's ring, the kit in the hall.
+      Cover the things you would actually replace. Harbour & Co.
+outcome:
+  text: >
+    If this were an advert for contents insurance, how likely would you
+    be to get a quote?
+  positive_at_least: 3
+  options:
+    - key: A
+      label: Very likely
+      score: 4
+    - key: B
+      label: Fairly likely
+      score: 3
+    - key: C
+      label: Not sure
+      score: 2
+    - key: D
+      label: Unlikely
+      score: 1
+    - key: E
+      label: Very unlikely
+      score: 0
+segments:
+  - age_band
+  - sex
+  - region
+  - tenure

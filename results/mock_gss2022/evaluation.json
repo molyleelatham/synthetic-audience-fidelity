@@ -1,0 +1,3776 @@
+{
+  "metadata": {
+    "n_boot": 400,
+    "bootstrap_seed": 0,
+    "min_cell": 30,
+    "provider": "mock",
+    "model": "mock-ordinal-hash-v1",
+    "temperature": 0.7,
+    "prompt_version": "v1",
+    "panel_seed": 7,
+    "panel_fit": {
+      "ipf_converged": true,
+      "ipf_iterations": 1,
+      "ipf_max_abs_error": 1.1102230246251565e-16,
+      "sample_margin_error": {
+        "sex": 0.01975266003047671,
+        "age_band": 0.027609595454646113,
+        "degree": 0.03428264928357547,
+        "region": 0.02850262753527849
+      },
+      "sample_max_abs_error": 0.03428264928357547,
+      "reference_independence_tv": 0.04919235257740341
+    },
+    "population": "GSS 2022, weight wtssnrps_as",
+    "variance_note": "Percentile intervals resample benchmark questions and personas, and draw a multinomial of the unweighted respondent count from the weighted human share. They are not GSS design-based intervals: vstrat and vpsu are ignored, so the intervals are too narrow as a statement of survey variance."
+  },
+  "methods": [
+    {
+      "method": "persona",
+      "mean_js": {
+        "point": 0.14954680602524859,
+        "low": 0.11805780838309474,
+        "high": 0.19199409990400598
+      },
+      "mean_wasserstein": {
+        "point": 0.533152659742992,
+        "low": 0.4395096259604847,
+        "high": 0.6488004536846174
+      },
+      "mean_steer_correlation": {
+        "point": -0.07043983042703679,
+        "low": -0.18591593693187025,
+        "high": 0.06034491293019774
+      },
+      "mean_steer_sign_agreement": {
+        "point": 0.48122605363984666,
+        "low": 0.41909003831417635,
+        "high": 0.5301436781609195
+      },
+      "questions": [
+        {
+          "question_id": "happy",
+          "topic": "wellbeing",
+          "js": 0.07556898589844421,
+          "wasserstein": 0.3040325914751548,
+          "n_real": 4122,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "life",
+          "topic": "wellbeing",
+          "js": 0.14511121445198777,
+          "wasserstein": 0.5710566650576498,
+          "n_real": 2738,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "health",
+          "topic": "wellbeing",
+          "js": 0.1430269098800943,
+          "wasserstein": 0.6535970761181888,
+          "n_real": 4142,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "satfin",
+          "topic": "wellbeing",
+          "js": 0.0718278064552684,
+          "wasserstein": 0.4651251413941399,
+          "n_real": 4127,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "satjob",
+          "topic": "wellbeing",
+          "js": 0.41539905806838584,
+          "wasserstein": 1.6006699510613447,
+          "n_real": 2953,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "confinan",
+          "topic": "confidence",
+          "js": 0.12869116105651413,
+          "wasserstein": 0.40354749846225113,
+          "n_real": 2760,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "conbus",
+          "topic": "confidence",
+          "js": 0.059839695529388934,
+          "wasserstein": 0.3162983197701361,
+          "n_real": 2727,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "conmedic",
+          "topic": "confidence",
+          "js": 0.12420896870836873,
+          "wasserstein": 0.5060685411985537,
+          "n_real": 2763,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "coneduc",
+          "topic": "confidence",
+          "js": 0.11347093327190456,
+          "wasserstein": 0.4696024056848991,
+          "n_real": 2759,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "conpress",
+          "topic": "confidence",
+          "js": 0.2756983989538891,
+          "wasserstein": 0.8306106075775366,
+          "n_real": 2749,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "contv",
+          "topic": "confidence",
+          "js": 0.0641543863828029,
+          "wasserstein": 0.27476546188993367,
+          "n_real": 2743,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "conlegis",
+          "topic": "confidence",
+          "js": 0.013723735656584184,
+          "wasserstein": 0.1298539401829053,
+          "n_real": 2740,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "confed",
+          "topic": "confidence",
+          "js": 0.11335428971106025,
+          "wasserstein": 0.47928363625854514,
+          "n_real": 2738,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "natheal",
+          "topic": "spending",
+          "js": 0.10708475406274165,
+          "wasserstein": 0.45580509444332784,
+          "n_real": 2046,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "nateduc",
+          "topic": "spending",
+          "js": 0.18313466850698112,
+          "wasserstein": 0.8159419977476144,
+          "n_real": 2061,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "natenvir",
+          "topic": "spending",
+          "js": 0.02437909435046905,
+          "wasserstein": 0.09157080882794721,
+          "n_real": 2052,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "natcity",
+          "topic": "spending",
+          "js": 0.07344866162766224,
+          "wasserstein": 0.38374815588800903,
+          "n_real": 1975,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "natcrime",
+          "topic": "spending",
+          "js": 0.021696379040265057,
+          "wasserstein": 0.18210729563498795,
+          "n_real": 2037,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "natfare",
+          "topic": "spending",
+          "js": 0.09889250536960714,
+          "wasserstein": 0.5001516193885858,
+          "n_real": 2018,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "eqwlth",
+          "topic": "government",
+          "js": 0.35876401463787855,
+          "wasserstein": 0.9321993603775771,
+          "n_real": 2760,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "helppoor",
+          "topic": "government",
+          "js": 0.34122826312429316,
+          "wasserstein": 0.7766413743379333,
+          "n_real": 2731,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "helpnot",
+          "topic": "government",
+          "js": 0.08590746307127278,
+          "wasserstein": 0.33294811848830613,
+          "n_real": 2681,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "tax",
+          "topic": "government",
+          "js": 0.2752528695101827,
+          "wasserstein": 0.6403659073766045,
+          "n_real": 2680,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "fechld",
+          "topic": "gender",
+          "js": 0.22942515898771373,
+          "wasserstein": 0.5621428200899793,
+          "n_real": 2752,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "fefam",
+          "topic": "gender",
+          "js": 0.23220156743456616,
+          "wasserstein": 1.033235011685182,
+          "n_real": 2735,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "fehire",
+          "topic": "gender",
+          "js": 0.05763112107275545,
+          "wasserstein": 0.3658462145857294,
+          "n_real": 2744,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "fear",
+          "topic": "safety",
+          "js": 0.1201578226538964,
+          "wasserstein": 0.39664131318447654,
+          "n_real": 2726,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "gunlaw",
+          "topic": "safety",
+          "js": 0.21108369864802923,
+          "wasserstein": 0.5218808245001605,
+          "n_real": 2711,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "cappun",
+          "topic": "safety",
+          "js": 0.17249378860920028,
+          "wasserstein": 0.4656893798591072,
+          "n_real": 3929,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        }
+      ],
+      "steer_details": [
+        {
+          "question_id": "happy",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "happy",
+          "factor": "age_band",
+          "correlation": 0.35087830761383154,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "happy",
+          "factor": "degree",
+          "correlation": -0.04286881376660917,
+          "sign_agreement": 0.5,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "happy",
+          "factor": "region",
+          "correlation": -0.9062502662492826,
+          "sign_agreement": 0.16666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "life",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "life",
+          "factor": "age_band",
+          "correlation": -0.26726026805416825,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "life",
+          "factor": "degree",
+          "correlation": -0.15927363068653216,
+          "sign_agreement": 0.5,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "life",
+          "factor": "region",
+          "correlation": 0.3406480758813737,
+          "sign_agreement": 0.6666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "health",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "health",
+          "factor": "age_band",
+          "correlation": 0.6697504229467158,
+          "sign_agreement": 1.0,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "health",
+          "factor": "degree",
+          "correlation": -0.5289354072313671,
+          "sign_agreement": 0.3,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "health",
+          "factor": "region",
+          "correlation": -0.21869899966890918,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "satfin",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "satfin",
+          "factor": "age_band",
+          "correlation": 0.22398794347048365,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "satfin",
+          "factor": "degree",
+          "correlation": 0.19237791799578274,
+          "sign_agreement": 0.7,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "satfin",
+          "factor": "region",
+          "correlation": -0.37257401500774234,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "satjob",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "satjob",
+          "factor": "age_band",
+          "correlation": -0.0451210682723733,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "satjob",
+          "factor": "degree",
+          "correlation": 0.3549756107622573,
+          "sign_agreement": 0.5,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "satjob",
+          "factor": "region",
+          "correlation": -0.6309360657215762,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "confinan",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "confinan",
+          "factor": "age_band",
+          "correlation": -0.43671403789426266,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "confinan",
+          "factor": "degree",
+          "correlation": 0.7028201772638909,
+          "sign_agreement": 0.7,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "confinan",
+          "factor": "region",
+          "correlation": 0.20357700751514538,
+          "sign_agreement": 0.6666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "conbus",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "conbus",
+          "factor": "age_band",
+          "correlation": -0.06495985880091003,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "conbus",
+          "factor": "degree",
+          "correlation": 0.7038897588135435,
+          "sign_agreement": 0.8,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "conbus",
+          "factor": "region",
+          "correlation": -0.48727157577343844,
+          "sign_agreement": 0.16666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "conmedic",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "conmedic",
+          "factor": "age_band",
+          "correlation": -0.5853344240620963,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "conmedic",
+          "factor": "degree",
+          "correlation": -0.7458671495053874,
+          "sign_agreement": 0.3,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "conmedic",
+          "factor": "region",
+          "correlation": 0.8957199069702458,
+          "sign_agreement": 0.6666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "coneduc",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "coneduc",
+          "factor": "age_band",
+          "correlation": -0.6525060434902211,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "coneduc",
+          "factor": "degree",
+          "correlation": -0.15043288250339162,
+          "sign_agreement": 0.4,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "coneduc",
+          "factor": "region",
+          "correlation": -0.3861647835692086,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "conpress",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "conpress",
+          "factor": "age_band",
+          "correlation": -0.9304686870492828,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "conpress",
+          "factor": "degree",
+          "correlation": 0.7109093107578329,
+          "sign_agreement": 0.8,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "conpress",
+          "factor": "region",
+          "correlation": -0.9566967271565152,
+          "sign_agreement": 0.16666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "contv",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "contv",
+          "factor": "age_band",
+          "correlation": -0.47730075987811776,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "contv",
+          "factor": "degree",
+          "correlation": -0.3061310577003308,
+          "sign_agreement": 0.4,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "contv",
+          "factor": "region",
+          "correlation": 0.039036103523680574,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "conlegis",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "conlegis",
+          "factor": "age_band",
+          "correlation": -0.09764104066911111,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "conlegis",
+          "factor": "degree",
+          "correlation": -0.4531795296275372,
+          "sign_agreement": 0.4,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "conlegis",
+          "factor": "region",
+          "correlation": -0.9548203370089916,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "confed",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "confed",
+          "factor": "age_band",
+          "correlation": -0.4802643962903671,
+          "sign_agreement": 0.16666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "confed",
+          "factor": "degree",
+          "correlation": -0.5035837006446742,
+          "sign_agreement": 0.2,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "confed",
+          "factor": "region",
+          "correlation": -0.5894545162528808,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "natheal",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natheal",
+          "factor": "age_band",
+          "correlation": 0.2736250879836705,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "natheal",
+          "factor": "degree",
+          "correlation": 0.2665803173909893,
+          "sign_agreement": 0.6,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "natheal",
+          "factor": "region",
+          "correlation": 0.9155419128710451,
+          "sign_agreement": 0.6666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "nateduc",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "nateduc",
+          "factor": "age_band",
+          "correlation": -0.04093354059144714,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "nateduc",
+          "factor": "degree",
+          "correlation": -0.61241722938514,
+          "sign_agreement": 0.1,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "nateduc",
+          "factor": "region",
+          "correlation": -0.6843247571097909,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "natenvir",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natenvir",
+          "factor": "age_band",
+          "correlation": -0.8090323707884045,
+          "sign_agreement": 0.16666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "natenvir",
+          "factor": "degree",
+          "correlation": 0.1737999733881405,
+          "sign_agreement": 0.7,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "natenvir",
+          "factor": "region",
+          "correlation": -0.8582013224816027,
+          "sign_agreement": 0.16666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "natcity",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natcity",
+          "factor": "age_band",
+          "correlation": 0.9222449192036217,
+          "sign_agreement": 0.8333333333333334,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "natcity",
+          "factor": "degree",
+          "correlation": -0.4356142909480644,
+          "sign_agreement": 0.3,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "natcity",
+          "factor": "region",
+          "correlation": 0.8222096564889815,
+          "sign_agreement": 0.8333333333333334,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "natcrime",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natcrime",
+          "factor": "age_band",
+          "correlation": -0.19980007062977287,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "natcrime",
+          "factor": "degree",
+          "correlation": -0.4013964078284261,
+          "sign_agreement": 0.4,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "natcrime",
+          "factor": "region",
+          "correlation": 0.0006456514800409574,
+          "sign_agreement": 0.6666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "natfare",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natfare",
+          "factor": "age_band",
+          "correlation": 0.12997067997649506,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "natfare",
+          "factor": "degree",
+          "correlation": 0.3761702857786488,
+          "sign_agreement": 0.6,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "natfare",
+          "factor": "region",
+          "correlation": -0.5459022236059723,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "eqwlth",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "eqwlth",
+          "factor": "age_band",
+          "correlation": -0.8569880355012188,
+          "sign_agreement": 0.16666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "eqwlth",
+          "factor": "degree",
+          "correlation": -0.441786834022413,
+          "sign_agreement": 0.6,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "eqwlth",
+          "factor": "region",
+          "correlation": -0.8273003592681502,
+          "sign_agreement": 0.16666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "helppoor",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "helppoor",
+          "factor": "age_band",
+          "correlation": -0.2043090414092569,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "helppoor",
+          "factor": "degree",
+          "correlation": -0.40544639634862734,
+          "sign_agreement": 0.4,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "helppoor",
+          "factor": "region",
+          "correlation": 0.6925758336100641,
+          "sign_agreement": 0.8333333333333334,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "helpnot",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "helpnot",
+          "factor": "age_band",
+          "correlation": 0.4669861189918296,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "helpnot",
+          "factor": "degree",
+          "correlation": -0.03230511894969019,
+          "sign_agreement": 0.8,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "helpnot",
+          "factor": "region",
+          "correlation": -0.4781377550029318,
+          "sign_agreement": 0.16666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "tax",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "tax",
+          "factor": "age_band",
+          "correlation": 0.47874803577018604,
+          "sign_agreement": 0.6666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "tax",
+          "factor": "degree",
+          "correlation": -0.37794586310894707,
+          "sign_agreement": 0.4,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "tax",
+          "factor": "region",
+          "correlation": -0.047780393814931904,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "fechld",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "fechld",
+          "factor": "age_band",
+          "correlation": -0.34613722214915194,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "fechld",
+          "factor": "degree",
+          "correlation": 0.21834631727753429,
+          "sign_agreement": 0.6,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "fechld",
+          "factor": "region",
+          "correlation": 0.9032460756101168,
+          "sign_agreement": 0.8333333333333334,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "fefam",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "fefam",
+          "factor": "age_band",
+          "correlation": 0.9705745630238231,
+          "sign_agreement": 0.8333333333333334,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "fefam",
+          "factor": "degree",
+          "correlation": 0.0985705595032688,
+          "sign_agreement": 0.5,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "fefam",
+          "factor": "region",
+          "correlation": -0.14619578142873318,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "fehire",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "fehire",
+          "factor": "age_band",
+          "correlation": -0.4860672867437209,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "fehire",
+          "factor": "degree",
+          "correlation": 0.35651175633104226,
+          "sign_agreement": 0.8,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "fehire",
+          "factor": "region",
+          "correlation": -0.5402420493572803,
+          "sign_agreement": 0.3333333333333333,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "fear",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "fear",
+          "factor": "age_band",
+          "correlation": -0.15980251737114193,
+          "sign_agreement": 0.5,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "fear",
+          "factor": "degree",
+          "correlation": 0.4778495141984679,
+          "sign_agreement": 0.8,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "fear",
+          "factor": "region",
+          "correlation": 0.7033014272729243,
+          "sign_agreement": 0.6666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "gunlaw",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "gunlaw",
+          "factor": "age_band",
+          "correlation": 0.9054128123596686,
+          "sign_agreement": 1.0,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "gunlaw",
+          "factor": "degree",
+          "correlation": -0.5360070560714026,
+          "sign_agreement": 0.3,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "gunlaw",
+          "factor": "region",
+          "correlation": -0.06563201557017503,
+          "sign_agreement": 0.16666666666666666,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "cappun",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "cappun",
+          "factor": "age_band",
+          "correlation": 0.9735097616463201,
+          "sign_agreement": 0.8333333333333334,
+          "n_groups": 4,
+          "note": null
+        },
+        {
+          "question_id": "cappun",
+          "factor": "degree",
+          "correlation": 0.597367860030351,
+          "sign_agreement": 0.8,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "cappun",
+          "factor": "region",
+          "correlation": -0.27020892883253683,
+          "sign_agreement": 0.6666666666666666,
+          "n_groups": 4,
+          "note": null
+        }
+      ]
+    },
+    {
+      "method": "default",
+      "mean_js": {
+        "point": 0.1535994784610531,
+        "low": 0.12203169010842092,
+        "high": 0.19217505998856943
+      },
+      "mean_wasserstein": {
+        "point": 0.5272892189382273,
+        "low": 0.4422749270957542,
+        "high": 0.6421176064854146
+      },
+      "mean_steer_correlation": null,
+      "mean_steer_sign_agreement": {
+        "point": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "questions": [
+        {
+          "question_id": "happy",
+          "topic": "wellbeing",
+          "js": 0.11227514341699367,
+          "wasserstein": 0.3716905176373282,
+          "n_real": 4122,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "life",
+          "topic": "wellbeing",
+          "js": 0.17198966147721761,
+          "wasserstein": 0.5110566650576499,
+          "n_real": 2738,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "health",
+          "topic": "wellbeing",
+          "js": 0.13688531591105024,
+          "wasserstein": 0.3210970761181887,
+          "n_real": 4142,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "satfin",
+          "topic": "wellbeing",
+          "js": 0.2029500506494919,
+          "wasserstein": 0.7476251413941398,
+          "n_real": 4127,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "satjob",
+          "topic": "wellbeing",
+          "js": 0.41877821783882674,
+          "wasserstein": 1.5256699510613445,
+          "n_real": 2953,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "confinan",
+          "topic": "confidence",
+          "js": 0.1827899313033477,
+          "wasserstein": 0.46604749846225113,
+          "n_real": 2760,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "conbus",
+          "topic": "confidence",
+          "js": 0.02535287025255052,
+          "wasserstein": 0.21379831977013608,
+          "n_real": 2727,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "conmedic",
+          "topic": "confidence",
+          "js": 0.13602198430777734,
+          "wasserstein": 0.5285685411985537,
+          "n_real": 2763,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "coneduc",
+          "topic": "confidence",
+          "js": 0.07419670256937419,
+          "wasserstein": 0.4171024056848991,
+          "n_real": 2759,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "conpress",
+          "topic": "confidence",
+          "js": 0.27753684038962634,
+          "wasserstein": 0.8056106075775367,
+          "n_real": 2749,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "contv",
+          "topic": "confidence",
+          "js": 0.05823249859052808,
+          "wasserstein": 0.2622654618899337,
+          "n_real": 2743,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "conlegis",
+          "topic": "confidence",
+          "js": 0.0033481483300901154,
+          "wasserstein": 0.04964411932376204,
+          "n_real": 2740,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "confed",
+          "topic": "confidence",
+          "js": 0.07174237857395951,
+          "wasserstein": 0.3767836362585453,
+          "n_real": 2738,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "natheal",
+          "topic": "spending",
+          "js": 0.20850439723501413,
+          "wasserstein": 0.5633050944433278,
+          "n_real": 2046,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "nateduc",
+          "topic": "spending",
+          "js": 0.15267949446004628,
+          "wasserstein": 0.6934419977476145,
+          "n_real": 2061,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "natenvir",
+          "topic": "spending",
+          "js": 0.04970497362347222,
+          "wasserstein": 0.20907080882794715,
+          "n_real": 2052,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "natcity",
+          "topic": "spending",
+          "js": 0.08042373551648076,
+          "wasserstein": 0.3862481558880092,
+          "n_real": 1975,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "natcrime",
+          "topic": "spending",
+          "js": 0.027151104333479628,
+          "wasserstein": 0.14960729563498798,
+          "n_real": 2037,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "natfare",
+          "topic": "spending",
+          "js": 0.09455126010847323,
+          "wasserstein": 0.5551516193885857,
+          "n_real": 2018,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "eqwlth",
+          "topic": "government",
+          "js": 0.30653232030516175,
+          "wasserstein": 0.8696993603775769,
+          "n_real": 2760,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "helppoor",
+          "topic": "government",
+          "js": 0.27052064676947085,
+          "wasserstein": 1.044294953461227,
+          "n_real": 2731,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "helpnot",
+          "topic": "government",
+          "js": 0.09881355113092397,
+          "wasserstein": 0.34680530332375475,
+          "n_real": 2681,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "tax",
+          "topic": "government",
+          "js": 0.2913342859097393,
+          "wasserstein": 0.7453659073766044,
+          "n_real": 2680,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "fechld",
+          "topic": "gender",
+          "js": 0.24286064651830971,
+          "wasserstein": 0.5816052691200251,
+          "n_real": 2752,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "fefam",
+          "topic": "gender",
+          "js": 0.12522194253568353,
+          "wasserstein": 0.6832350116851821,
+          "n_real": 2735,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "fehire",
+          "topic": "gender",
+          "js": 0.05388296308200342,
+          "wasserstein": 0.3998851129557365,
+          "n_real": 2744,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "fear",
+          "topic": "safety",
+          "js": 0.18392203753073702,
+          "wasserstein": 0.4766413131844766,
+          "n_real": 2726,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "gunlaw",
+          "topic": "safety",
+          "js": 0.2598302122536897,
+          "wasserstein": 0.5693808245001606,
+          "n_real": 2711,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        },
+        {
+          "question_id": "cappun",
+          "topic": "safety",
+          "js": 0.13635156044702107,
+          "wasserstein": 0.42068937985910726,
+          "n_real": 3929,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "empirical"
+        }
+      ],
+      "steer_details": [
+        {
+          "question_id": "happy",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "happy",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "happy",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "happy",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "life",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "life",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "life",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "life",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "health",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "health",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "health",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "health",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "satfin",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "satfin",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "satfin",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "satfin",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "satjob",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "satjob",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "satjob",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "satjob",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "confinan",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "confinan",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "confinan",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "confinan",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conbus",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "conbus",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conbus",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conbus",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conmedic",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "conmedic",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conmedic",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conmedic",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "coneduc",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "coneduc",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "coneduc",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "coneduc",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conpress",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "conpress",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conpress",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conpress",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "contv",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "contv",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "contv",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "contv",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conlegis",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "conlegis",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conlegis",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conlegis",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "confed",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "confed",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "confed",
+          "factor": "degree",
+          "correlation": -1.5237319326547347e-15,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "confed",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natheal",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natheal",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natheal",
+          "factor": "degree",
+          "correlation": -7.092271214213973e-16,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "natheal",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "nateduc",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "nateduc",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "nateduc",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "nateduc",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natenvir",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natenvir",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natenvir",
+          "factor": "degree",
+          "correlation": 4.523272235986824e-16,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "natenvir",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natcity",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natcity",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natcity",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natcity",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natcrime",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natcrime",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natcrime",
+          "factor": "degree",
+          "correlation": 1.1370454201314073e-15,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "natcrime",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natfare",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natfare",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natfare",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natfare",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "eqwlth",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "eqwlth",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "eqwlth",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "eqwlth",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "helppoor",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "helppoor",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "helppoor",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "helppoor",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "helpnot",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "helpnot",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "helpnot",
+          "factor": "degree",
+          "correlation": -5.119205841489104e-16,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "helpnot",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "tax",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "tax",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "tax",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "tax",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fechld",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "fechld",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fechld",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fechld",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fefam",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "fefam",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fefam",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fefam",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fehire",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "fehire",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fehire",
+          "factor": "degree",
+          "correlation": 4.300166413265864e-16,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "fehire",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fear",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "fear",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fear",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fear",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "gunlaw",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "gunlaw",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "gunlaw",
+          "factor": "degree",
+          "correlation": 7.96180156689549e-17,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": null
+        },
+        {
+          "question_id": "gunlaw",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "cappun",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "cappun",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "cappun",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "cappun",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        }
+      ]
+    },
+    {
+      "method": "uniform",
+      "mean_js": {
+        "point": 0.06950454368395585,
+        "low": 0.054568364298840495,
+        "high": 0.08377198452935591
+      },
+      "mean_wasserstein": {
+        "point": 0.39586520289469174,
+        "low": 0.32463884498850976,
+        "high": 0.4627350070279741
+      },
+      "mean_steer_correlation": null,
+      "mean_steer_sign_agreement": {
+        "point": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "questions": [
+        {
+          "question_id": "happy",
+          "topic": "wellbeing",
+          "js": 0.03527942878264241,
+          "wasserstein": 0.21835718430399484,
+          "n_real": 4122,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "life",
+          "topic": "wellbeing",
+          "js": 0.1092531450705207,
+          "wasserstein": 0.37105666505765,
+          "n_real": 2738,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "health",
+          "topic": "wellbeing",
+          "js": 0.09656681908382916,
+          "wasserstein": 0.4867380657294327,
+          "n_real": 4142,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "satfin",
+          "topic": "wellbeing",
+          "js": 0.009316962081769353,
+          "wasserstein": 0.10835007959192178,
+          "n_real": 4127,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "satjob",
+          "topic": "wellbeing",
+          "js": 0.12680180797174256,
+          "wasserstein": 0.7756699510613446,
+          "n_real": 2953,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "confinan",
+          "topic": "confidence",
+          "js": 0.05039636356388247,
+          "wasserstein": 0.25771416512891776,
+          "n_real": 2760,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "conbus",
+          "topic": "confidence",
+          "js": 0.06940152076211462,
+          "wasserstein": 0.2992652113576407,
+          "n_real": 2727,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "conmedic",
+          "topic": "confidence",
+          "js": 0.03694378873979066,
+          "wasserstein": 0.17893145880144645,
+          "n_real": 2763,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "coneduc",
+          "topic": "confidence",
+          "js": 0.04794034547942806,
+          "wasserstein": 0.25195715480051356,
+          "n_real": 2759,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "conpress",
+          "topic": "confidence",
+          "js": 0.08741069959197825,
+          "wasserstein": 0.4656106075775366,
+          "n_real": 2749,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "contv",
+          "topic": "confidence",
+          "js": 0.07579505127545692,
+          "wasserstein": 0.38515269652839734,
+          "n_real": 2743,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "conlegis",
+          "topic": "confidence",
+          "js": 0.10165850886901273,
+          "wasserstein": 0.4751460598170947,
+          "n_real": 2740,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "confed",
+          "topic": "confidence",
+          "js": 0.06267451229331769,
+          "wasserstein": 0.37178363625854516,
+          "n_real": 2738,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "natheal",
+          "topic": "spending",
+          "js": 0.1135162584594625,
+          "wasserstein": 0.6083050944433279,
+          "n_real": 2046,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "nateduc",
+          "topic": "spending",
+          "js": 0.14078514044902435,
+          "wasserstein": 0.6734419977476145,
+          "n_real": 2061,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "natenvir",
+          "topic": "spending",
+          "js": 0.08963657325610608,
+          "wasserstein": 0.5512238015255553,
+          "n_real": 2052,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "natcity",
+          "topic": "spending",
+          "js": 0.05565803953462703,
+          "wasserstein": 0.441251844111991,
+          "n_real": 1975,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "natcrime",
+          "topic": "spending",
+          "js": 0.12875858442512406,
+          "wasserstein": 0.647892704365012,
+          "n_real": 2037,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "natfare",
+          "topic": "spending",
+          "js": 0.00046596508797513113,
+          "wasserstein": 0.030151619388585793,
+          "n_real": 2018,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "eqwlth",
+          "topic": "government",
+          "js": 0.04541680160659768,
+          "wasserstein": 0.5616079655549336,
+          "n_real": 2760,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "helppoor",
+          "topic": "government",
+          "js": 0.05667208096375913,
+          "wasserstein": 0.35914137433793314,
+          "n_real": 2731,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "helpnot",
+          "topic": "government",
+          "js": 0.03992612424032306,
+          "wasserstein": 0.2515011768054254,
+          "n_real": 2681,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "tax",
+          "topic": "government",
+          "js": 0.1686009046438715,
+          "wasserstein": 0.6403659073766046,
+          "n_real": 2680,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "fechld",
+          "topic": "gender",
+          "js": 0.08637945407746336,
+          "wasserstein": 0.5521428200899793,
+          "n_real": 2752,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "fefam",
+          "topic": "gender",
+          "js": 0.06757153161498604,
+          "wasserstein": 0.483235011685182,
+          "n_real": 2735,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "fehire",
+          "topic": "gender",
+          "js": 0.061459882236714745,
+          "wasserstein": 0.592385112955736,
+          "n_real": 2744,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "fear",
+          "topic": "safety",
+          "js": 0.010413245669967555,
+          "wasserstein": 0.11914131318447657,
+          "n_real": 2726,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "gunlaw",
+          "topic": "safety",
+          "js": 0.029320386570538967,
+          "wasserstein": 0.19688082450016053,
+          "n_real": 2711,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        },
+        {
+          "question_id": "cappun",
+          "topic": "safety",
+          "js": 0.011611840432693102,
+          "wasserstein": 0.12568937985910722,
+          "n_real": 3929,
+          "n_synth": 400,
+          "n_refusal": 0,
+          "synthetic": "exact"
+        }
+      ],
+      "steer_details": [
+        {
+          "question_id": "happy",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "happy",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "happy",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "happy",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "life",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "life",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "life",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "life",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "health",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "health",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "health",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "health",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "satfin",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "satfin",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "satfin",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "satfin",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "satjob",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "satjob",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "satjob",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "satjob",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "confinan",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "confinan",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "confinan",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "confinan",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conbus",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "conbus",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conbus",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conbus",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conmedic",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "conmedic",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conmedic",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conmedic",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "coneduc",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "coneduc",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "coneduc",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "coneduc",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conpress",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "conpress",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conpress",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conpress",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "contv",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "contv",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "contv",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "contv",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conlegis",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "conlegis",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conlegis",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "conlegis",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "confed",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "confed",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "confed",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "confed",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natheal",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natheal",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natheal",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natheal",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "nateduc",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "nateduc",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "nateduc",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "nateduc",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natenvir",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natenvir",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natenvir",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natenvir",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natcity",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natcity",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natcity",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natcity",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natcrime",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natcrime",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natcrime",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natcrime",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natfare",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "natfare",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natfare",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "natfare",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "eqwlth",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "eqwlth",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "eqwlth",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "eqwlth",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "helppoor",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "helppoor",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "helppoor",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "helppoor",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "helpnot",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "helpnot",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "helpnot",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "helpnot",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "tax",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "tax",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "tax",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "tax",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fechld",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "fechld",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fechld",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fechld",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fefam",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "fefam",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fefam",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fefam",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fehire",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "fehire",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fehire",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fehire",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fear",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "fear",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fear",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "fear",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "gunlaw",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "gunlaw",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "gunlaw",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "gunlaw",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "cappun",
+          "factor": "sex",
+          "correlation": null,
+          "sign_agreement": null,
+          "n_groups": 2,
+          "note": "fewer than 3 groups in common"
+        },
+        {
+          "question_id": "cappun",
+          "factor": "age_band",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "cappun",
+          "factor": "degree",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 5,
+          "note": "synthetic subgroup means do not vary"
+        },
+        {
+          "question_id": "cappun",
+          "factor": "region",
+          "correlation": null,
+          "sign_agreement": 0.0,
+          "n_groups": 4,
+          "note": "synthetic subgroup means do not vary"
+        }
+      ]
+    }
+  ],
+  "lift_js_vs_default": {
+    "point": 0.004052672435804511,
+    "low": -0.015722845406195275,
+    "high": 0.024180745132991177
+  },
+  "lift_wasserstein_vs_default": {
+    "point": -0.005863440804764641,
+    "low": -0.06099902066718676,
+    "high": 0.04769105348660199
+  },
+  "lift_js_vs_uniform": {
+    "point": -0.08004226234129273,
+    "low": -0.12147751814771302,
+    "high": -0.04896777252507491
+  },
+  "lift_wasserstein_vs_uniform": {
+    "point": -0.13728745684830024,
+    "low": -0.24458105734153235,
+    "high": -0.038169093811638376
+  }
+}

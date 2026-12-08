@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fidelitylab"
+version = "0.1.0"
+description = "Measure whether a synthetic audience matches real survey response distributions."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Moly Leelatham" }]
+dependencies = [
+    "httpx>=0.27",
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "pydantic>=2.9",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis>=6.115",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "scipy>=1.14",
+    "types-pyyaml>=6.0",
+]
+
+[project.scripts]
+fidelitylab = "fidelitylab.cli:main"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.115",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "scipy>=1.14",
+    "types-pyyaml>=6.0",
+]
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fidelitylab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# Question stems, report prose, and the HTML stylesheet are long on purpose.
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["fidelitylab"]
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = "fidelitylab.data.gss"
+ignore_errors = true
