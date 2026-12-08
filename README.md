@@ -8,9 +8,47 @@ It does three things.
 2. Score the panel on a public survey with real subgroup breakdowns: Wasserstein distance, Jensen-Shannon divergence, and whether a demographic moves the synthetic answers in the same direction it moves human answers.
 3. Turn a one-page client brief into a segment report that shows the fidelity number next to the "winner", as a caveat rather than a footnote.
 
-No language-model API key was available in this environment. Every simulated answer below is the **mock provider**, a deterministic hash, not a model of any population. The human distributions are real. The mock-versus-human gaps are real outputs of this code. They are a negative control, and they come out negative. Nothing here is a claim about GPT, Claude, or a production persona model.
+One real model has been run, through OpenRouter, on a cheap model. The human distributions were already real. The mock run is still in the repo as a negative control: a hash that was never fit to GSS, and that loses to a uniform draw.
 
 ## Result
+
+### Gemini 2.5 Flash Lite on 20 GSS items
+
+`google/gemini-2.5-flash-lite`, temperature 0, 200 personas, seed 7, 20 items, plus 200 unconditioned draws of the same items. 400 bootstrap replicates. OpenRouter spend for this run and the brief below was **$0.12**. Artifacts: `results/gemini25_flash_lite_gss2022/`.
+
+Temperature 0 means the unconditioned baseline is one greedy letter, repeated. It is a point mass on every item. Persona prompts still differ, so the panel can spread out. Refusals: 0 of 4,000 persona answers.
+
+| | Mean JS (base 2) | 95% interval | Mean Wasserstein-1 | 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Persona panel | 0.1712 | 0.123 – 0.230 | 0.413 | 0.329 – 0.522 |
+| Unconditioned model | 0.3550 | 0.297 – 0.422 | 0.696 | 0.560 – 0.869 |
+| Uniform | 0.0733 | 0.056 – 0.092 | 0.400 | 0.323 – 0.484 |
+
+Lift is distance(baseline) − distance(persona). Positive means the persona panel is closer to weighted GSS.
+
+- JS lift vs the unconditioned model: **+0.184** (0.104 to 0.271). Persona text beats the model's own greedy answer.
+- Wasserstein lift vs the unconditioned model: **+0.283** (0.125 to 0.455). Same direction.
+- JS lift vs uniform: **−0.098** (−0.158 to −0.048). The panel is still reliably worse than knowing nothing.
+- Wasserstein lift vs uniform: **−0.013** (−0.145 to 0.097). On option-steps, the gap versus uniform is not distinguishable from zero.
+- Steerability correlation: **0.370** (0.067 to 0.520). The interval is above zero, so subgroup means move with the human means more than chance. Sign agreement is only **0.400** (0.238 to 0.525): the correlation is real and the pairwise calls are noisy.
+
+The shape of the errors matters more than the mean. Gun permits are close: humans **69.7% favor**, the panel **68.0%**. "Is life exciting, routine, or dull?" is close on the first two options and never says dull (human 4.6%, panel 0). Happiness collapses: humans are **23.2 / 55.2 / 21.6**, the panel is **1.5 / 98.5 / 0**. Welfare spending is a point mass on "too much" against a human three-way split of about **31 / 35 / 34**. A working mother can raise a warm child: humans spread across the agree scale, the panel is **98.5% strongly agree**.
+
+So conditioning helps, and it is not enough. The model has a sharp opinion. Personas pull that opinion toward the public on some items and in the right direction on average across subgroups, and they leave several items as a spike in the wrong place. A uniform distribution has no spike, which is why it wins on Jensen-Shannon. Raw Wasserstein mixes 2-point and 7-point items; JS is the cross-question summary.
+
+### The same model on the insurance brief
+
+600 England-and-Wales adults, seed 11, temperature 0, three fictional Harbour & Co. contents lines. Report: `reports/uk_contents_insurance_gemini/report.html`.
+
+"Someone picks up" leads "Price and speed" by **0.323** score points, 95% interval **0.280 to 0.368**. The report calls it. Positive response (fairly or very likely) is **98.2%** for that line, **71.5%** for the price line, **47.7%** for the belongings line. Every age band and both sexes lean the same way. North East is not called: 22 personas.
+
+Read that next to the GSS table. The winner is stable inside this panel. The panel's opinions are too sharp, the benchmark population is US adults, and tenure is a household margin crossed on independently of age. The fidelity section of the report says this before the table. It is a directional read for a fictional brief, not a UK validation.
+
+### The mock still loses, and that file stays
+
+The first pass had no key. It is still committed, because a hash that is not fit to anyone should not beat a uniform draw, and it does not. 400 personas, seed 7, temperature 0.7, all 29 items: persona JS **0.1495**, unconditioned mock **0.1536**, uniform **0.0695**. JS lift vs the unconditioned mock **+0.004** (−0.016 to +0.024). Steerability correlation **−0.070** (−0.186 to +0.060). On the same brief the mock's gap between price and belongings is **0.030** (−0.117 to +0.198), so that report says no clear winner. `results/mock_gss2022/`, `reports/uk_contents_insurance/`.
+
+## Ground truth
 
 ### The humans are real
 
@@ -26,28 +64,7 @@ Raking (iterative proportional fitting) from a uniform seed hits the GSS sex, ag
 
 The same diagnostic on Census 2021 for England and Wales, adults 18+ (47,205,343 people in TS009; 24,783,199 households in TS054): uniform-seed raking matches the one-way margins, and sits **0.0368** total variation away from the published sex × age-band × region table. The client panel is drawn from that published table, crossed with the national household tenure margin. It does not pretend tenure is independent of age just because the fit on each margin is perfect. Younger adults rent more than a household-tenure margin says. The report says so.
 
-### The mock does not recover GSS
-
-400 personas, seed 7, temperature 0.7, 29 questions, 400 bootstrap replicates. Same n for the unconditioned mock. The uniform baseline is the exact `1/K` distribution, not a finite sample, so the panel is not given a sampling-error discount against it.
-
-| | Mean JS (base 2) | 95% interval | Mean Wasserstein-1 | 95% interval |
-| --- | ---: | ---: | ---: | ---: |
-| Persona mock | 0.1495 | 0.118 – 0.192 | 0.533 | 0.440 – 0.649 |
-| Unconditioned mock | 0.1536 | 0.122 – 0.192 | 0.527 | 0.442 – 0.642 |
-| Uniform | 0.0695 | 0.055 – 0.084 | 0.396 | 0.325 – 0.463 |
-
-Lift is distance(baseline) − distance(persona). Positive would mean the persona panel is closer to GSS.
-
-- JS lift vs the unconditioned mock: **+0.004** (−0.016 to +0.024). The interval includes zero.
-- JS lift vs uniform: **−0.080** (−0.121 to −0.049). The mock is reliably worse than knowing nothing.
-- Steerability correlation, persona vs human subgroup means: **−0.070** (−0.186 to +0.060). No detectable alignment.
-- Pairwise sign agreement: **0.481** (0.419 to 0.530), a coin flip. The unconditioned mock and the uniform draw have flat subgroup means, so their correlation is undefined and their sign agreement is 0. That is the right null, not a zero we forced.
-
-A peaked wrong opinion is farther from the public, in Jensen-Shannon, than a flat one. Persona text that is not a model of these respondents does not buy steerability. That is the result a fidelity product has to be willing to print. Per-question numbers are in `results/mock_gss2022/evaluation.md`. Raw Wasserstein is in option-steps, so a 2-point item and a 7-point item do not share a unit. The mean is reported because the metric was asked for; **JS is the cross-question summary**.
-
-### The worked example refuses to call a winner
-
-`examples/briefs/uk_contents_insurance.yaml` is three pieces of contents-insurance copy for a fictional Harbour & Co., on a panel of 600 England-and-Wales adults (seed 11). The mock's overall gap between "Price and speed" and "The actual things" is **0.030** score points, 95% interval **−0.117 to +0.198**. The report says **no clear winner**. A few segments "lean" one way. Those leans are the hash, not UK demand, and the first section of the report says that before the table. Open `reports/uk_contents_insurance/report.html`.
+The uniform baseline is the exact `1/K` distribution, not a finite sample, so a panel is not given a sampling-error discount against it. Raw Wasserstein is in option-steps and is not on one scale across items of different length. Per-question tables are in the two `evaluation.md` files.
 
 ## Architecture
 
@@ -124,7 +141,7 @@ uv run fidelitylab simulate --provider openai --n 200 --temperature 0 --seed 7
 uv run fidelitylab evaluate --n-boot 400
 ```
 
-`--dry-run` forces the mock even if a key is set. Temperature 0 is the right first paid run: one greedy letter, easier to interpret. Copy the brief and lower `n_personas` before paying for the client panel. This checkout did not have a key. There is no paid run hiding in `results/`.
+`--dry-run` forces the mock even if a key is set. Temperature 0 is the right first paid run: one greedy letter, easier to interpret. The run above used OpenRouter (`FIDELITY_BASE_URL=https://openrouter.ai/api/v1`, model `google/gemini-2.5-flash-lite`): 200 personas × 20 items, the unconditioned baseline, and the 600-persona brief. The key is an environment variable. It is not in the repo. OpenRouter reported **$0.12** of usage for the day of that run.
 
 Cost is linear in calls. The persona condition is `N × 29` completions and the unconditioned baseline is another `N × 29`. Prompts are short (a profile, a question, a letter). At 1,000 personas that is 58,000 calls, dominated by provider latency at `--concurrency`. The SQLite cache makes the rerun free. Price it from the provider's current card; this README will not invent a dollar figure.
 

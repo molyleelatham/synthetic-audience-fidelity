@@ -2,8 +2,9 @@ client: Harbour & Co.
 product: UK contents insurance, worked example
 disclaimer: >
   Worked example, not a client engagement. Harbour & Co. is fictional.
-  Unless the provider line names a real model, the scores are the mock
-  respondent and are not a measurement of UK demand.
+  Read the provider line before the scores. A mock provider is a pipeline
+  check, not demand. A language-model panel is still not a UK validation:
+  the fidelity section is the limit on how far to trust the winner.
 audience:
   name: England and Wales adults (Census 2021)
   population: uk_ons_2021_adults

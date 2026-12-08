@@ -52,6 +52,11 @@ def main(argv: list[str] | None = None) -> int:
     simulate_cmd.add_argument("--n", type=int, default=400)
     simulate_cmd.add_argument("--seed", type=int, default=7)
     simulate_cmd.add_argument("--mode", choices=("persona", "default", "both"), default="both")
+    simulate_cmd.add_argument(
+        "--questions",
+        default=None,
+        help="Comma-separated GSS item ids. Default is the full 29-item benchmark.",
+    )
     simulate_cmd.add_argument("--out-dir", type=Path, default=None)
     simulate_cmd.add_argument("--ground-truth", type=Path, default=None)
     simulate_cmd.set_defaults(func=_simulate)
@@ -129,8 +134,11 @@ def _simulate(args: argparse.Namespace) -> int:
         id_prefix=f"gss-s{args.seed}-",
     )
     sample_error = achieved_margin_error(personas, margins)
-    questions = [item.as_question() for item in truth.questions]
+    questions = _select_questions(
+        [item.as_question() for item in truth.questions], getattr(args, "questions", None)
+    )
     metadata: dict[str, Any] = {
+        "question_ids": [question.id for question in questions],
         "population": "gss2022",
         "negative_control": provider.name == "mock",
         "panel_fit": {
@@ -149,6 +157,8 @@ def _simulate(args: argparse.Namespace) -> int:
             seed=args.seed,
             temperature=args.temperature,
             concurrency=args.concurrency,
+            max_retries=8,
+            retry_base_delay_s=1.0,
             cache_path=out / "cache.sqlite",
         )
         run = asyncio.run(
@@ -176,6 +186,7 @@ def _evaluate(args: argparse.Namespace) -> int:
     truth = _load_truth(args.ground_truth or (root / GSS_TRUTH))
     persona = _load_run(args.persona or (out / "simulation_persona.json"))
     default = _load_run(args.default or (out / "simulation_default.json"))
+    truth = _truth_for_run(truth, persona)
     report = evaluate_runs(truth, persona, default, n_boot=args.n_boot, seed=args.seed)
     _write_model(out / "evaluation.json", report.model_dump_json(indent=2))
     markdown = to_markdown(report)
@@ -204,6 +215,8 @@ def _report(args: argparse.Namespace) -> int:
         seed=brief.audience.seed,
         temperature=args.temperature,
         concurrency=args.concurrency,
+        max_retries=8,
+        retry_base_delay_s=1.0,
         cache_path=out / "cache.sqlite",
     )
     run = asyncio.run(
@@ -318,6 +331,29 @@ def _provider(args: argparse.Namespace) -> Provider:
         base_url=resolve_base_url(),
         temperature=args.temperature,
     )
+
+
+def _select_questions(questions: list[Any], spec: str | None) -> list[Any]:
+    if not spec:
+        return questions
+    wanted = [part.strip() for part in spec.split(",") if part.strip()]
+    by_id = {question.id: question for question in questions}
+    missing = [item for item in wanted if item not in by_id]
+    if missing:
+        raise SystemExit(f"unknown question ids: {', '.join(missing)}")
+    return [by_id[item] for item in wanted]
+
+
+def _truth_for_run(truth: GroundTruth, run: Any) -> GroundTruth:
+    """Score the items this run actually asked, in benchmark order."""
+    present = set(run.answers)
+    selected = [question for question in truth.questions if question.id in present]
+    unknown = present - {question.id for question in truth.questions}
+    if unknown:
+        raise SystemExit(f"simulation has unknown question ids: {sorted(unknown)}")
+    if not selected:
+        raise SystemExit("simulation has no benchmark questions")
+    return truth.model_copy(update={"questions": selected})
 
 
 def _anonymous(n: int) -> list[Persona]:

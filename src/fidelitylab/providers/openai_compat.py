@@ -78,7 +78,7 @@ class OpenAICompatibleProvider:
         payload: dict[str, Any] = {
             "model": self.model,
             "temperature": self.temperature,
-            "max_tokens": 8,
+            "max_tokens": 24,
             "messages": [
                 {"role": "system", "content": prompt.system},
                 {"role": "user", "content": prompt.user},
@@ -91,8 +91,11 @@ class OpenAICompatibleProvider:
         payload["seed"] = _seed_int(seed_key)
         response = await self._post(payload, client)
         if response.status_code == 400 and "seed" in response.text.lower():
-            payload.pop("seed")
+            payload.pop("seed", None)
             response = await self._post(payload, client)
+        if response.status_code >= 400:
+            detail = response.text[:180].replace("\n", " ")
+            raise ProviderError(f"HTTP {response.status_code}: {detail}")
         text = _message_text(response.json())
         choice = parse_choice(text, prompt.option_keys, prompt.option_labels)
         return Completion(choice=choice, raw_text=text, option_probs=None, refusal=choice is None)
@@ -114,6 +117,8 @@ class OpenAICompatibleProvider:
             raise TransientProviderError("transport error") from exc
         if response.status_code in RETRYABLE_STATUS:
             raise TransientProviderError(f"HTTP {response.status_code}")
+        if response.status_code == 400:
+            return response
         if response.status_code >= 400:
             detail = response.text[:180].replace("\n", " ")
             raise ProviderError(f"HTTP {response.status_code}: {detail}")

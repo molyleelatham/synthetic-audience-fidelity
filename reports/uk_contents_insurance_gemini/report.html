@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour &amp; Co. — UK contents insurance, worked example</title>
+<style>
+:root { color-scheme: light; }
+body {
+  margin: 0 auto;
+  max-width: 820px;
+  padding: 48px 24px 80px;
+  background: #f3efe6;
+  color: #1c1915;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  line-height: 1.45;
+}
+h1 { font-weight: 500; font-size: 2.4rem; letter-spacing: -0.03em; margin: 0.1em 0 0.2em; }
+h2 { font-size: 1.25rem; font-weight: 600; margin: 2rem 0 0.6rem; }
+h3 { font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; color: #5c5346; }
+h4 { margin: 0.2rem 0; font-size: 1.05rem; }
+.kicker { letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.75rem; color: #6b6256; margin: 0; }
+.disclaimer { font-size: 1.05rem; }
+.meta { color: #5c5346; font-size: 0.92rem; }
+.caveat {
+  background: #3c2a22;
+  color: #f6efe4;
+  padding: 18px 20px;
+  border-radius: 6px;
+}
+.caveat h2 { color: #f6efe4; margin-top: 0; }
+article {
+  background: #faf7f1;
+  border: 1px solid #e2d9cb;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+.verdict { font-weight: 600; margin: 0.2rem 0; }
+ul { margin: 0.3rem 0 0.6rem; padding-left: 1.2rem; }
+.caveat ul { color: #f6efe4; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 6px; vertical-align: middle; }
+td.num, th:nth-child(2), th:nth-child(4) { text-align: right; }
+.bar {
+  display: block;
+  height: 8px;
+  background: #1f4b3a;
+  border-radius: 99px;
+}
+footer { margin-top: 2.5rem; color: #5c5346; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header>
+<p class='kicker'>UK contents insurance, worked example</p>
+<h1>Harbour &amp; Co.</h1>
+<p class='disclaimer'>Worked example, not a client engagement. Harbour &amp; Co. is fictional. Read the provider line before the scores. A mock provider is a pipeline check, not demand. A language-model panel is still not a UK validation: the fidelity section is the limit on how far to trust the winner.
+</p>
+<p class='meta'>Provider openai-compatible · model google/gemini-2.5-flash-lite · seed 11 · n=600 · England and Wales adults (Census 2021)</p>
+</header>
+<section class='caveat'>
+<h2>How much to trust this</h2>
+<p>Fidelity is from `google/gemini-2.5-flash-lite` on the GSS 2022 benchmark (US adults, post-stratified weight WTSSNRPS_AS). The client audience is England and Wales. A US gap does not transfer to this brief; use it as a ceiling on trust, not as a UK validation.</p><ul><li>Persona mean JS 0.1712 (0.1232 – 0.2299); mean Wasserstein-1 0.4129 (0.3286 – 0.5224).</li><li>JS lift vs unconditioned model: 0.1838 (0.1043 – 0.2706). Positive means the persona panel is closer to GSS than the unconditioned model.</li><li>JS lift vs uniform: -0.0979 (-0.1579 – -0.0483).</li></ul>
+</section>
+<section>
+<h2>Audience fit</h2>
+<p>Personas are drawn from the census sex × age-band × region joint, crossed with the national household tenure margin.</p><ul><li>Census adults 18+ in the sex × age × region table: 47,205,343. Households in the tenure table: 24,783,199.</li><li>Total variation between the published sex × age × region joint and the independence joint (what uniform-seed raking would have produced): 0.0368.</li><li>Uniform-seed IPF max absolute marginal error: 5.55e-17 (converged: True).</li><li>This finite panel&#x27;s max absolute marginal error: 0.041 (sex 0.020, age_band 0.009, region 0.015, tenure 0.041).</li><li>Tenure is the Census 2021 household distribution (TS054), not a count of adults. It is applied independently of age, sex, and region. Age × sex × region is the published person cross-tab (TS009) for usual residents aged 18 and over. &#x27;East&#x27; is the East of England region.</li><li>Census tables: ONS TS009 and TS054 via Nomis, under the Open Government Licence v3.0.</li></ul>
+</section>
+<section>
+<h2>Overall</h2>
+<article><h4>All adults in the panel</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 600 of 600.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.323 (0.280 – 0.368).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.67</td><td><span class='bar' style='width:66.8%'></span></td><td class='num'>71.5%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.00</td><td><span class='bar' style='width:74.9%'></span></td><td class='num'>98.2%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.79</td><td><span class='bar' style='width:44.8%'></span></td><td class='num'>47.7%</td></tr>
+</tbody></table></article>
+</section>
+<section>
+<h2>Segments</h2>
+<div class='group'><h3>age band</h3>
+<article><h4>18-34</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 168 of 168.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.119 (0.060 – 0.185).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.98</td><td><span class='bar' style='width:74.6%'></span></td><td class='num'>89.9%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.10</td><td><span class='bar' style='width:77.5%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>2.34</td><td><span class='bar' style='width:58.5%'></span></td><td class='num'>75.0%</td></tr>
+</tbody></table></article>
+<article><h4>35-49</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 141 of 141.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.241 (0.170 – 0.312).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.77</td><td><span class='bar' style='width:69.3%'></span></td><td class='num'>77.3%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.01</td><td><span class='bar' style='width:75.4%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>2.18</td><td><span class='bar' style='width:54.4%'></span></td><td class='num'>61.0%</td></tr>
+</tbody></table></article>
+<article><h4>50-64</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 149 of 149.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.409 (0.315 – 0.497).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.59</td><td><span class='bar' style='width:64.8%'></span></td><td class='num'>62.4%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.00</td><td><span class='bar' style='width:75.0%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.56</td><td><span class='bar' style='width:39.1%'></span></td><td class='num'>32.2%</td></tr>
+</tbody></table></article>
+<article><h4>65+</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 142 of 142.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.556 (0.430 – 0.683).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.29</td><td><span class='bar' style='width:57.2%'></span></td><td class='num'>53.5%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>2.85</td><td><span class='bar' style='width:71.1%'></span></td><td class='num'>92.3%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.01</td><td><span class='bar' style='width:25.2%'></span></td><td class='num'>18.3%</td></tr>
+</tbody></table></article>
+</div>
+<div class='group'><h3>sex</h3>
+<article><h4>female</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 322 of 322.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.155 (0.109 – 0.199).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.88</td><td><span class='bar' style='width:72.0%'></span></td><td class='num'>86.0%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.04</td><td><span class='bar' style='width:75.9%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>2.26</td><td><span class='bar' style='width:56.6%'></span></td><td class='num'>69.6%</td></tr>
+</tbody></table></article>
+<article><h4>male</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 278 of 278.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.518 (0.442 – 0.601).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.43</td><td><span class='bar' style='width:60.7%'></span></td><td class='num'>54.7%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>2.95</td><td><span class='bar' style='width:73.7%'></span></td><td class='num'>96.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.25</td><td><span class='bar' style='width:31.2%'></span></td><td class='num'>22.3%</td></tr>
+</tbody></table></article>
+</div>
+<div class='group'><h3>region</h3>
+<article><h4>North East</h4>
+<p class='verdict'>Too few answers to call (n=22)</p>
+<p class='meta'>Answered 22 of 22.</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.73</td><td><span class='bar' style='width:68.2%'></span></td><td class='num'>77.3%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.00</td><td><span class='bar' style='width:75.0%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.73</td><td><span class='bar' style='width:43.2%'></span></td><td class='num'>45.5%</td></tr>
+</tbody></table></article>
+<article><h4>North West</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 80 of 80.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.350 (0.237 – 0.500).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.52</td><td><span class='bar' style='width:63.1%'></span></td><td class='num'>60.0%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>2.88</td><td><span class='bar' style='width:71.9%'></span></td><td class='num'>93.8%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.52</td><td><span class='bar' style='width:38.1%'></span></td><td class='num'>38.8%</td></tr>
+</tbody></table></article>
+<article><h4>Yorkshire and The Humber</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 64 of 64.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.188 (0.093 – 0.297).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.81</td><td><span class='bar' style='width:70.3%'></span></td><td class='num'>82.8%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.00</td><td><span class='bar' style='width:75.0%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>2.03</td><td><span class='bar' style='width:50.8%'></span></td><td class='num'>60.9%</td></tr>
+</tbody></table></article>
+<article><h4>East Midlands</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 48 of 48.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.312 (0.146 – 0.479).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.77</td><td><span class='bar' style='width:69.3%'></span></td><td class='num'>77.1%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.08</td><td><span class='bar' style='width:77.1%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.75</td><td><span class='bar' style='width:43.8%'></span></td><td class='num'>43.8%</td></tr>
+</tbody></table></article>
+<article><h4>West Midlands</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 57 of 57.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.526 (0.333 – 0.737).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.47</td><td><span class='bar' style='width:61.8%'></span></td><td class='num'>63.2%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.00</td><td><span class='bar' style='width:75.0%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.42</td><td><span class='bar' style='width:35.5%'></span></td><td class='num'>36.8%</td></tr>
+</tbody></table></article>
+<article><h4>East</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 61 of 61.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.230 (0.115 – 0.361).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.77</td><td><span class='bar' style='width:69.3%'></span></td><td class='num'>78.7%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.00</td><td><span class='bar' style='width:75.0%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.89</td><td><span class='bar' style='width:47.1%'></span></td><td class='num'>55.7%</td></tr>
+</tbody></table></article>
+<article><h4>London</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 81 of 81.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.370 (0.259 – 0.506).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.78</td><td><span class='bar' style='width:69.4%'></span></td><td class='num'>69.1%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.15</td><td><span class='bar' style='width:78.7%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.99</td><td><span class='bar' style='width:49.7%'></span></td><td class='num'>55.6%</td></tr>
+</tbody></table></article>
+<article><h4>South East</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 94 of 94.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.287 (0.181 – 0.394).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.62</td><td><span class='bar' style='width:65.4%'></span></td><td class='num'>72.3%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>2.90</td><td><span class='bar' style='width:72.6%'></span></td><td class='num'>93.6%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.73</td><td><span class='bar' style='width:43.4%'></span></td><td class='num'>40.4%</td></tr>
+</tbody></table></article>
+<article><h4>South West</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 60 of 60.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.317 (0.167 – 0.467).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.68</td><td><span class='bar' style='width:67.1%'></span></td><td class='num'>70.0%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.00</td><td><span class='bar' style='width:75.0%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>2.22</td><td><span class='bar' style='width:55.4%'></span></td><td class='num'>61.7%</td></tr>
+</tbody></table></article>
+<article><h4>Wales</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 33 of 33.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.394 (0.182 – 0.636).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.61</td><td><span class='bar' style='width:65.2%'></span></td><td class='num'>72.7%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.00</td><td><span class='bar' style='width:75.0%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.48</td><td><span class='bar' style='width:37.1%'></span></td><td class='num'>30.3%</td></tr>
+</tbody></table></article>
+</div>
+<div class='group'><h3>tenure</h3>
+<article><h4>Owns outright</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 195 of 195.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.313 (0.241 – 0.390).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.74</td><td><span class='bar' style='width:68.5%'></span></td><td class='num'>70.3%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.05</td><td><span class='bar' style='width:76.3%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.69</td><td><span class='bar' style='width:42.3%'></span></td><td class='num'>44.1%</td></tr>
+</tbody></table></article>
+<article><h4>Owns with a mortgage or loan</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 197 of 197.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.274 (0.193 – 0.350).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.69</td><td><span class='bar' style='width:67.1%'></span></td><td class='num'>76.6%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>2.96</td><td><span class='bar' style='width:74.0%'></span></td><td class='num'>98.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>2.16</td><td><span class='bar' style='width:53.9%'></span></td><td class='num'>61.9%</td></tr>
+</tbody></table></article>
+<article><h4>Shared ownership</h4>
+<p class='verdict'>Too few answers to call (n=7)</p>
+<p class='meta'>Answered 7 of 7.</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.29</td><td><span class='bar' style='width:57.1%'></span></td><td class='num'>57.1%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.00</td><td><span class='bar' style='width:75.0%'></span></td><td class='num'>100.0%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.86</td><td><span class='bar' style='width:46.4%'></span></td><td class='num'>42.9%</td></tr>
+</tbody></table></article>
+<article><h4>Social rented</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 93 of 93.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.602 (0.484 – 0.720).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.43</td><td><span class='bar' style='width:60.8%'></span></td><td class='num'>51.6%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>3.03</td><td><span class='bar' style='width:75.8%'></span></td><td class='num'>98.9%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.35</td><td><span class='bar' style='width:33.9%'></span></td><td class='num'>29.0%</td></tr>
+</tbody></table></article>
+<article><h4>Private rented</h4>
+<p class='verdict'>Leans Someone picks up</p>
+<p class='meta'>Answered 108 of 108.</p>
+<p class='meta'>Gap Someone picks up minus Price and speed: 0.167 (0.065 – 0.269).</p>
+<table><thead><tr><th>Message</th><th>Mean</th><th></th><th>Positive</th></tr></thead><tbody>
+<tr><td>Price and speed</td><td class='num'>2.76</td><td><span class='bar' style='width:69.0%'></span></td><td class='num'>82.4%</td></tr>
+<tr><td>Someone picks up</td><td class='num'>2.93</td><td><span class='bar' style='width:73.1%'></span></td><td class='num'>94.4%</td></tr>
+<tr><td>The actual things</td><td class='num'>1.69</td><td><span class='bar' style='width:42.1%'></span></td><td class='num'>44.4%</td></tr>
+</tbody></table></article>
+</div>
+</section>
+<footer>A call is “no clear winner” when the 95% persona-bootstrap interval on the leader’s margin over second place includes zero. Cells under 30 answered personas are not called. Scores use the brief’s outcome scale.</footer>
+</body>
+</html>

@@ -121,7 +121,15 @@ async def _gather(
         for index, persona in enumerate(personas)
         for question in questions
     ]
-    return list(await asyncio.gather(*tasks))
+    rows: list[tuple[int, str, Completion, bool]] = []
+    total = len(tasks)
+    completed = 0
+    for future in asyncio.as_completed(tasks):
+        rows.append(await future)
+        completed += 1
+        if total >= 200 and (completed % 250 == 0 or completed == total):
+            print(f"  completed {completed}/{total}", flush=True)
+    return rows
 
 
 async def _with_retries(
