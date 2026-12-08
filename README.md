@@ -1,72 +1,156 @@
 # Synthetic Audience Fidelity Lab
 
-Artificial Societies sells a synthetic audience: a panel of personas that is supposed to answer the way a real population would, so a brand can test a message before spending the media money. The claim is only as good as the measurement behind it. This repo is that measurement, built small enough to read.
+[![ci](https://github.com/molyleelatham/synthetic-audience-fidelity/actions/workflows/ci.yml/badge.svg)](https://github.com/molyleelatham/synthetic-audience-fidelity/actions/workflows/ci.yml)
+![python](https://img.shields.io/badge/python-3.11%2B-blue)
 
-It does three things.
+**Does a synthetic audience answer the way a real population would?** This repo measures it, and is small enough to read in an afternoon.
 
-1. Draw a persona panel whose demographics match a real population, and report the fit.
-2. Score the panel on a public survey with real subgroup breakdowns: Wasserstein distance, Jensen-Shannon divergence, and whether a demographic moves the synthetic answers in the same direction it moves human answers.
-3. Turn a one-page client brief into a segment report that shows the fidelity number next to the "winner", as a caveat rather than a footnote.
+A synthetic audience is a panel of LLM personas that stands in for real people, so a brand can test a message before spending the media money (the product Artificial Societies sells). That claim is only as good as the measurement behind it. This lab:
 
-One real model has been run, through OpenRouter, on a cheap model. The human distributions were already real. The mock run is still in the repo as a negative control: a hash that was never fit to GSS, and that loses to a uniform draw.
+1. **Builds a panel** whose demographics match a real population, and reports how well it fits.
+2. **Scores the panel** against a real survey with subgroup breakdowns (GSS 2022): Jensen-Shannon divergence, Wasserstein distance, and *steerability*, meaning whether a demographic shifts synthetic answers the same way it shifts human ones.
+3. **Writes a client report** from a one-page brief, with the fidelity number printed next to the "winner" as a caveat, not a footnote.
 
-## Result
+## TL;DR
+
+Gemini 2.5 Flash Lite, 200 personas, 20 GSS items, **$0.12** total spend:
+
+- **Persona prompts help.** The persona panel is much closer to real GSS answers than the model's own unconditioned answer (JS lift **+0.184**, 95% CI 0.104 to 0.271).
+- **They don't help enough.** The panel is still **worse than a uniform random draw** on JS divergence (−0.098, CI −0.158 to −0.048).
+- **Subgroup direction is partly right.** Steerability correlation **0.37** (CI 0.07 to 0.52): demographics move synthetic answers the right way more often than chance, but pairwise calls are noisy.
+- **The failure mode is overconfidence.** Some items are near-perfect (gun permits: 69.7% human vs 68.0% panel). Others collapse to a spike (happiness: humans 23 / 55 / 22, panel 1.5 / 98.5 / 0).
+
+A mock provider, never fit to GSS, is kept as a negative control. It loses to uniform, as it should.
+
+## Contents
+
+- [Quickstart](#quickstart)
+- [Results](#results)
+- [Ground truth](#ground-truth)
+- [How it works](#how-it-works)
+- [Design choices](#design-choices)
+- [Running a real model](#running-a-real-model)
+- [Repository layout](#repository-layout)
+- [Limits and next steps](#limits-and-next-steps)
+
+## Quickstart
+
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/). No API key needed.
+
+```bash
+git clone https://github.com/molyleelatham/synthetic-audience-fidelity
+cd synthetic-audience-fidelity
+uv sync --group dev
+
+make ci       # ruff, mypy (strict), pytest
+make demo     # offline mock benchmark + the worked insurance report
+make report   # the insurance brief only
+```
+
+Open `reports/uk_contents_insurance/report.html` to see the client-facing output.
+
+| Command | What it does |
+| --- | --- |
+| `fidelitylab prepare-gss` | Download GSS 2022, verify its SHA-256, write weighted aggregates |
+| `fidelitylab simulate` | Sample a GSS-matched panel and ask it the benchmark |
+| `fidelitylab evaluate` | Score persona, unconditioned, and uniform against GSS |
+| `fidelitylab report <brief.yaml>` | Run a client brief and write Markdown + HTML |
+| `fidelitylab demo` | Mock benchmark plus the worked example brief |
+
+## Results
 
 ### Gemini 2.5 Flash Lite on 20 GSS items
 
-`google/gemini-2.5-flash-lite`, temperature 0, 200 personas, seed 7, 20 items, plus 200 unconditioned draws of the same items. 400 bootstrap replicates. OpenRouter spend for this run and the brief below was **$0.12**. Artifacts: `results/gemini25_flash_lite_gss2022/`.
+`google/gemini-2.5-flash-lite` via OpenRouter, temperature 0, 200 personas, seed 7, 20 items, plus 200 unconditioned draws of the same items. 400 bootstrap replicates. Refusals: 0 of 4,000 persona answers. Artifacts: [`results/gemini25_flash_lite_gss2022/`](results/gemini25_flash_lite_gss2022/).
 
-Temperature 0 means the unconditioned baseline is one greedy letter, repeated. It is a point mass on every item. Persona prompts still differ, so the panel can spread out. Refusals: 0 of 4,000 persona answers.
+At temperature 0 the unconditioned baseline is one greedy letter, repeated: a point mass on every item. Persona prompts still differ, so the panel can spread out.
 
-| | Mean JS (base 2) | 95% interval | Mean Wasserstein-1 | 95% interval |
+| | Mean JS (base 2) ↓ | 95% CI | Mean Wasserstein-1 ↓ | 95% CI |
 | --- | ---: | ---: | ---: | ---: |
 | Persona panel | 0.1712 | 0.123 – 0.230 | 0.413 | 0.329 – 0.522 |
 | Unconditioned model | 0.3550 | 0.297 – 0.422 | 0.696 | 0.560 – 0.869 |
-| Uniform | 0.0733 | 0.056 – 0.092 | 0.400 | 0.323 – 0.484 |
+| Uniform | **0.0733** | 0.056 – 0.092 | **0.400** | 0.323 – 0.484 |
 
-Lift is distance(baseline) − distance(persona). Positive means the persona panel is closer to weighted GSS.
+Lift = distance(baseline) − distance(persona). Positive means the persona panel is closer to weighted GSS.
 
-- JS lift vs the unconditioned model: **+0.184** (0.104 to 0.271). Persona text beats the model's own greedy answer.
-- Wasserstein lift vs the unconditioned model: **+0.283** (0.125 to 0.455). Same direction.
-- JS lift vs uniform: **−0.098** (−0.158 to −0.048). The panel is still reliably worse than knowing nothing.
-- Wasserstein lift vs uniform: **−0.013** (−0.145 to 0.097). On option-steps, the gap versus uniform is not distinguishable from zero.
-- Steerability correlation: **0.370** (0.067 to 0.520). The interval is above zero, so subgroup means move with the human means more than chance. Sign agreement is only **0.400** (0.238 to 0.525): the correlation is real and the pairwise calls are noisy.
+| Comparison | Lift | 95% CI | Reading |
+| --- | ---: | ---: | --- |
+| JS vs unconditioned | **+0.184** | 0.104 to 0.271 | Personas beat the model's own greedy answer |
+| Wasserstein vs unconditioned | **+0.283** | 0.125 to 0.455 | Same direction |
+| JS vs uniform | **−0.098** | −0.158 to −0.048 | Still reliably worse than knowing nothing |
+| Wasserstein vs uniform | **−0.013** | −0.145 to 0.097 | Not distinguishable from zero |
 
-The shape of the errors matters more than the mean. Gun permits are close: humans **69.7% favor**, the panel **68.0%**. "Is life exciting, routine, or dull?" is close on the first two options and never says dull (human 4.6%, panel 0). Happiness collapses: humans are **23.2 / 55.2 / 21.6**, the panel is **1.5 / 98.5 / 0**. Welfare spending is a point mass on "too much" against a human three-way split of about **31 / 35 / 34**. A working mother can raise a warm child: humans spread across the agree scale, the panel is **98.5% strongly agree**.
+| Steerability | Value | 95% CI |
+| --- | ---: | ---: |
+| Correlation of subgroup means | **0.370** | 0.067 to 0.520 |
+| Pairwise sign agreement | 0.400 | 0.238 to 0.525 |
 
-So conditioning helps, and it is not enough. The model has a sharp opinion. Personas pull that opinion toward the public on some items and in the right direction on average across subgroups, and they leave several items as a spike in the wrong place. A uniform distribution has no spike, which is why it wins on Jensen-Shannon. Raw Wasserstein mixes 2-point and 7-point items; JS is the cross-question summary.
+**The shape of the errors matters more than the mean.**
 
-### The same model on the insurance brief
+| Item | Human (weighted GSS) | Persona panel |
+| --- | --- | --- |
+| Gun permits: favor | 69.7% | 68.0% ✅ |
+| Life is dull | 4.6% | 0% (close on "exciting" / "routine") |
+| Happiness: very / pretty / not too | 23.2 / 55.2 / 21.6 | 1.5 / 98.5 / 0 ❌ |
+| Welfare spending | ~31 / 35 / 34 three-way split | point mass on "too much" ❌ |
+| Working mother can have a warm relationship with child | spread across the scale | 98.5% strongly agree ❌ |
 
-600 England-and-Wales adults, seed 11, temperature 0, three fictional Harbour & Co. contents lines. Report: `reports/uk_contents_insurance_gemini/report.html`.
+Conditioning helps, and it is not enough. The model has a sharp opinion. Personas pull it toward the public on some items, and in the right direction on average across subgroups, but leave several items as a spike in the wrong place. A uniform distribution has no spike, which is why it wins on Jensen-Shannon. (Raw Wasserstein mixes 2-point and 7-point items, so JS is the better cross-question summary.)
 
-"Someone picks up" leads "Price and speed" by **0.323** score points, 95% interval **0.280 to 0.368**. The report calls it. Positive response (fairly or very likely) is **98.2%** for that line, **71.5%** for the price line, **47.7%** for the belongings line. Every age band and both sexes lean the same way. North East is not called: 22 personas.
+### The same model on a client brief
 
-Read that next to the GSS table. The winner is stable inside this panel. The panel's opinions are too sharp, the benchmark population is US adults, and tenure is a household margin crossed on independently of age. The fidelity section of the report says this before the table. It is a directional read for a fictional brief, not a UK validation.
+600 England-and-Wales adults, seed 11, temperature 0, three message lines for a fictional insurer, Harbour & Co. Report: [`reports/uk_contents_insurance_gemini/report.html`](reports/uk_contents_insurance_gemini/report.html).
 
-### The mock still loses, and that file stays
+| Message line | Positive response (fairly or very likely) |
+| --- | ---: |
+| "Someone picks up" | **98.2%** |
+| "Price and speed" | 71.5% |
+| "Belongings" | 47.7% |
 
-The first pass had no key. It is still committed, because a hash that is not fit to anyone should not beat a uniform draw, and it does not. 400 personas, seed 7, temperature 0.7, all 29 items: persona JS **0.1495**, unconditioned mock **0.1536**, uniform **0.0695**. JS lift vs the unconditioned mock **+0.004** (−0.016 to +0.024). Steerability correlation **−0.070** (−0.186 to +0.060). On the same brief the mock's gap between price and belongings is **0.030** (−0.117 to +0.198), so that report says no clear winner. `results/mock_gss2022/`, `reports/uk_contents_insurance/`.
+"Someone picks up" leads "Price and speed" by **0.323** score points (95% CI 0.280 to 0.368), so the report calls it. Every age band and both sexes lean the same way. North East is not called (22 personas, below the n ≥ 30 rule).
+
+Read that next to the GSS table. The winner is stable *inside this panel*, but the panel's opinions are too sharp, the benchmark population is US adults, and tenure is a household margin crossed independently of age. The report's fidelity section says this before the table. It is a directional read for a fictional brief, not a UK validation.
+
+### Negative control: the mock still loses
+
+The first pass had no API key, and it stays committed: a hash that was never fit to anyone should not beat a uniform draw, and it doesn't. 400 personas, seed 7, temperature 0.7, all 29 items:
+
+| | Value |
+| --- | ---: |
+| Persona JS | 0.1495 |
+| Unconditioned mock JS | 0.1536 |
+| Uniform JS | 0.0695 |
+| JS lift vs unconditioned | +0.004 (−0.016 to +0.024) |
+| Steerability correlation | −0.070 (−0.186 to +0.060) |
+
+On the same brief the mock's price-vs-belongings gap is 0.030 (−0.117 to +0.198), so that report says *no clear winner*. See [`results/mock_gss2022/`](results/mock_gss2022/) and [`reports/uk_contents_insurance/`](reports/uk_contents_insurance/).
 
 ## Ground truth
 
 ### The humans are real
 
-Ground truth is the [GSS 2022](https://gss.norc.org/get-the-data/stata.html) single-year public-use file (`GSS2022.dta`, zip SHA-256 `ba0bc3255ce59d5351b8e5382c81d9d29ad6275d61cf24f6f027b69ef2e97fd0`). 4,149 respondents: 3,544 from the 2010 full-probability frame and 605 from the AmeriSpeak oversample. The weight is `WTSSNRPS_AS`, which NORC recommends for that combined file. The codebook's printed percentages are unweighted and baseline-only, so they will not match these figures one-for-one.
+Ground truth is the [GSS 2022](https://gss.norc.org/get-the-data/stata.html) single-year public-use file (`GSS2022.dta`, zip SHA-256 `ba0bc3255ce59d5351b8e5382c81d9d29ad6275d61cf24f6f027b69ef2e97fd0`).
 
-Twenty-nine ordinal items, ballot-missingness left as ballot-missingness. `trust`, `helpful`, and `fair` are excluded: the 2022 codebook says the legacy columns were replaced in the web interview and are mode-sensitive, so they are not the cross-section.
+- **4,149 respondents**: 3,544 from the 2010 full-probability frame and 605 from the AmeriSpeak oversample.
+- **Weight `WTSSNRPS_AS`**, which NORC recommends for the combined file. The codebook's printed percentages are unweighted and baseline-only, so they won't match these figures one-for-one.
+- **29 ordinal items**, with ballot-missingness left as ballot-missingness. `trust`, `helpful`, and `fair` are excluded: the 2022 codebook says those columns changed in the web interview and are mode-sensitive.
 
-On general happiness, weighted shares are **23.2% very happy, 55.2% pretty happy, 21.6% not too happy** (n = 4,122; Kish effective sample size 1,577). The codebook's unweighted baseline split is 22.1 / 55.2 / 22.7. Same shape, different weight and sample. The aggregate is `data/processed/gss2022_ground_truth.json`. The microdata is not in the repo.
+Example: general happiness, weighted, is **23.2% very happy, 55.2% pretty happy, 21.6% not too happy** (n = 4,122; Kish effective sample size 1,577). The codebook's unweighted baseline split is 22.1 / 55.2 / 22.7: same shape, different weight and sample.
+
+The aggregate is committed at [`data/processed/gss2022_ground_truth.json`](data/processed/gss2022_ground_truth.json). The microdata is not.
 
 ### Matching marginals is not matching the population
 
-Raking (iterative proportional fitting) from a uniform seed hits the GSS sex, age-band, degree, and region margins to a max absolute error of `1.1e-16`. That joint is the independence joint. Against the weighted sex × age-band × census-region table (n = 3,884 complete cases) its total variation is **0.049**. About five percent of the probability mass would have to move to recover the real cross-tab. A panel of 400 drawn from the raked joint then misses the target margins by up to **3.4 percentage points** (degree) from sampling alone. Both numbers are in `results/mock_gss2022/simulation_persona.json` under `panel_fit`.
+Raking (iterative proportional fitting) from a uniform seed hits the GSS sex, age-band, degree, and region margins to a max absolute error of `1.1e-16`. But that joint is the *independence* joint:
 
-The same diagnostic on Census 2021 for England and Wales, adults 18+ (47,205,343 people in TS009; 24,783,199 households in TS054): uniform-seed raking matches the one-way margins, and sits **0.0368** total variation away from the published sex × age-band × region table. The client panel is drawn from that published table, crossed with the national household tenure margin. It does not pretend tenure is independent of age just because the fit on each margin is perfect. Younger adults rent more than a household-tenure margin says. The report says so.
+- Against the weighted sex × age-band × census-region table (n = 3,884 complete cases), its total variation is **0.049**: about 5% of the probability mass would have to move to recover the real cross-tab.
+- A 400-person panel drawn from the raked joint then misses the target margins by up to **3.4 percentage points** (degree) from sampling alone.
 
-The uniform baseline is the exact `1/K` distribution, not a finite sample, so a panel is not given a sampling-error discount against it. Raw Wasserstein is in option-steps and is not on one scale across items of different length. Per-question tables are in the two `evaluation.md` files.
+Both numbers are in `results/mock_gss2022/simulation_persona.json` under `panel_fit`.
 
-## Architecture
+Same diagnostic on Census 2021, England and Wales, adults 18+ (47,205,343 people in TS009; 24,783,199 households in TS054): uniform-seed raking matches every one-way margin and sits **0.0368** total variation from the published sex × age-band × region table. So the client panel is drawn from that published table directly, crossed with the national household tenure margin. It does not pretend tenure is independent of age: younger adults rent more than a household-tenure margin implies, and the report says so.
+
+## How it works
 
 ```mermaid
 flowchart LR
@@ -88,76 +172,90 @@ flowchart LR
   PANEL --> REP
 ```
 
-| Module | Job |
-| --- | --- |
-| `sampling` | IPF, total variation, finite-panel draws |
-| `data` | GSS aggregate, Census 2021 loader, item list |
-| `providers` | `Provider` protocol, mock, chat-completions client |
-| `simulate` | Prompt v1, SQLite cache, concurrency cap, backoff |
-| `metrics` | Distances, steerability, question-and-persona bootstrap |
-| `report` | Brief YAML, segment calls, HTML |
-| `cli` | `prepare-gss`, `simulate`, `evaluate`, `report`, `demo` |
+**Panel.** GSS categories are sex, age band (18–34, 35–49, 50–64, 65+), degree, and census region. The UK brief uses sex, the same age bands, region, and tenure (owns outright, mortgage, shared ownership, social rented, private rented, rent free). IPF from a uniform seed returns the maximum-entropy joint (independence), and preserves odds ratios when the seed isn't uniform. The fit report gives both the IPF error and the total variation against a real cross-tab when one exists.
 
-## Method
+**Asking.** Each persona gets one sampled answer letter per question. The cache key hashes provider, model, prompt version, temperature, seed, persona, and question, so a rerun doesn't pay twice and a wording change misses the cache. Refusals are dropped and counted. The unconditioned baseline is the same provider with the profile omitted, not a "typical respondent" persona.
 
-**Panel.** Categories are sex, age band (18–34, 35–49, 50–64, 65+), degree, and census region for GSS. The UK brief uses sex, the same age bands from single year of age, region, and tenure (owns outright, mortgage, shared ownership, social rented, private rented, rent free). IPF from a uniform seed returns the maximum-entropy joint, which is independence, and it preserves odds ratios if the seed is not uniform. The fit report gives both the IPF error and the total variation against a real cross-tab when one exists.
+**Scoring.** Options are ordered as the respondent saw them, showcard interiors included.
+- *Wasserstein-1* on ranks `0 … K-1`: the L1 gap between CDFs, in option-steps.
+- *Jensen-Shannon*, base 2: two point masses on different options score 1.
+- *Steerability*: Pearson correlation of subgroup mean ranks, plus the fraction of subgroup pairs whose gap has the same sign. Cells under 30 unweighted humans or 30 synthetic answers are dropped. Flat subgroup means give an *undefined* correlation, not a fake zero.
+- *Uniform baseline* is the exact `1/K` distribution, not a finite sample, so the panel gets no sampling-error discount against it.
 
-**Asking.** Each persona gets one sampled letter. The cache key is the hash of provider, model, prompt version, temperature, seed, persona, and question, so a rerun does not pay twice and a wording change misses. Refusals are dropped and counted. There were none in the mock run. The unconditioned baseline is the same provider with the profile omitted, not a "typical respondent" persona. The OpenAI-compatible client speaks `/chat/completions` only. Set `FIDELITY_BASE_URL` for another host. Token log-probabilities are the better estimator and are not required, because compatible servers disagree on that extension.
-
-**Scoring.** Options are ordered as the respondent saw them, showcard interiors included. Wasserstein-1 on ranks `0 … K-1` is the L1 gap between CDFs. Jensen-Shannon is base 2, so two point masses on different options score 1. Steerability is the Pearson correlation of subgroup mean ranks, plus the fraction of pairs whose gap has the same sign. Cells under 30 unweighted humans and 30 synthetic answers are left out. A method with flat subgroup means gets an undefined correlation rather than a fake zero.
-
-**Uncertainty.** A replicate resamples the 29 questions, resamples personas, and draws a multinomial of the unweighted human n from the weighted share. The interval is a percentile interval. It ignores `vstrat` and `vpsu`, and it does not redo the post-stratification, so it is too narrow as a survey variance. Happiness has a Kish effective n of about 1,580 against 4,122 answers; that is the size of the thing being ignored.
+**Uncertainty.** Each bootstrap replicate resamples questions, resamples personas, and draws a multinomial of the unweighted human n from the weighted share. Intervals are percentile intervals. They ignore `vstrat` and `vpsu` and don't redo post-stratification, so they are **too narrow** as survey variance. For happiness, Kish effective n is ~1,580 against 4,122 answers; that's the size of what's being ignored.
 
 ## Design choices
 
-- **GSS, not OpinionQA.** OpinionQA is the closer cousin of this product, and its release URL has been broken often enough that the GitHub issues say so (2024, 2025, and again in 2026). The underlying Pew American Trends Panel file also has its own terms, separate from Pew's general content licence. GSS is the file that actually downloaded, with a pinned hash.
-- **Weight the combined 2022 file with `WTSSNRPS_AS`.** Using `WTSSNRPS` would drop the 605 AmeriSpeak cases on the floor. The codebook is explicit.
-- **Do not rake the client panel from a uniform seed.** The census cross-tab exists. Raking is still run, so the report can show what marginal-only fitting would have cost (TV 0.0368).
-- **Tenure stays a household margin.** TS054 is households. Crossing it, independent of age, with a person table is an assumption, and it is labeled as one. ONS also warns that council and housing-association landlords get confused; they stay pooled as social rented.
-- **One letter per persona, not a distribution over tokens.** That is what a panel product ships. It is noisier than log-probabilities. The mock also returns its categorical probabilities; the scored artifact uses the sample, so the number is comparable to the chat path.
-- **The mock is not tuned to GSS.** If it had been, the table above would be a demo of the fitting, not of the metric. The hash is `mock-ordinal-hash-v1`. Changing it should change the committed numbers, and `tests/test_committed_results.py` will fail until those numbers are updated on purpose.
-- **A segment call requires the bootstrap interval on the full-sample leader's margin to clear zero, and n ≥ 30.** Otherwise the report says it does not know.
+- **GSS, not OpinionQA.** OpinionQA is closer to this product, but its release URL has broken often enough that its GitHub issues say so (2024, 2025, 2026), and the underlying Pew ATP file has its own terms. GSS downloaded, with a pinned hash.
+- **`WTSSNRPS_AS`, not `WTSSNRPS`.** The latter drops the 605 AmeriSpeak cases. The codebook is explicit.
+- **Don't rake the client panel from a uniform seed.** The census cross-tab exists. Raking still runs so the report can show what marginal-only fitting would have cost (TV 0.0368).
+- **Tenure stays a household margin.** TS054 counts households. Crossing it with a person table, independent of age, is an assumption, and it's labelled as one. Council and housing-association landlords stay pooled as social rented, because ONS warns respondents confuse them.
+- **One letter per persona, not token probabilities.** That's what a panel product ships. It's noisier than log-probabilities. The mock also returns its categorical probabilities, but the scored artifact uses the sample so the numbers are comparable to the chat path.
+- **The mock is not tuned to GSS.** Otherwise the table would demo the fitting, not the metric. The hash is `mock-ordinal-hash-v1`; changing it changes the committed numbers, and `tests/test_committed_results.py` fails until they're updated on purpose.
+- **A segment call needs evidence.** The bootstrap interval on the leader's margin must clear zero, and n ≥ 30. Otherwise the report says it doesn't know.
 
-## Run it
+## Running a real model
 
-Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
-
-```bash
-uv sync --group dev
-make ci          # ruff, mypy, pytest
-make demo        # offline mock benchmark and the Harbour report
-make report      # brief only
-```
-
-`make prepare` rebuilds the GSS aggregate. It downloads `2022_stata.zip` unless you pass `--zip`, checks the pinned SHA-256, and refuses a different file. The raw `.dta` stays in `data/raw/` and is gitignored.
-
-A real model, when a key exists:
+Any OpenAI-compatible `/chat/completions` endpoint works.
 
 ```bash
-export FIDELITY_API_KEY=...          # or OPENAI_API_KEY
-export FIDELITY_MODEL=gpt-4o-mini    # optional
+export FIDELITY_API_KEY=...                   # or OPENAI_API_KEY
 export FIDELITY_BASE_URL=https://api.openai.com/v1
+export FIDELITY_MODEL=gpt-4o-mini             # optional
+
 uv run fidelitylab simulate --provider openai --n 200 --temperature 0 --seed 7
 uv run fidelitylab evaluate --n-boot 400
 ```
 
-`--dry-run` forces the mock even if a key is set. Temperature 0 is the right first paid run: one greedy letter, easier to interpret. The run above used OpenRouter (`FIDELITY_BASE_URL=https://openrouter.ai/api/v1`, model `google/gemini-2.5-flash-lite`): 200 personas × 20 items, the unconditioned baseline, and the 600-persona brief. The key is an environment variable. It is not in the repo. OpenRouter reported **$0.12** of usage for the day of that run.
+- `--questions natfare,fechld,...` restricts to a subset of the 29 items (the Gemini run used 20).
+- `--concurrency` caps in-flight requests (default 8).
+- `--dry-run` forces the mock even if a key is set.
+- Temperature 0 is the right first paid run: one greedy letter, easier to interpret.
 
-Cost is linear in calls. The persona condition is `N × 29` completions and the unconditioned baseline is another `N × 29`. Prompts are short (a profile, a question, a letter). At 1,000 personas that is 58,000 calls, dominated by provider latency at `--concurrency`. The SQLite cache makes the rerun free. Price it from the provider's current card; this README will not invent a dollar figure.
+The committed Gemini run used `FIDELITY_BASE_URL=https://openrouter.ai/api/v1` and `FIDELITY_MODEL=google/gemini-2.5-flash-lite`. OpenRouter reported **$0.12** for 200 personas × 20 items, the unconditioned baseline, and the 600-persona brief together.
 
-## Limits, and what I would do next
+**Cost scales linearly in calls**: `N × Q` for the persona condition plus another `N × Q` for the unconditioned baseline (Q = 29 for the full benchmark). At 1,000 personas that's 58,000 short completions, dominated by provider latency at your concurrency. The SQLite cache makes reruns free. Price other models from the provider's current rate card.
 
-The benchmark population is US adults in 2022. The brief is England and Wales. A GSS gap is a ceiling on trust for a UK insurance audience, not a validation of it. British Social Attitudes and the British Election Study are the right next ground truth, once the download and the licence are as checkable as this GSS file was.
+**Rebuilding ground truth.** `make prepare` downloads `2022_stata.zip` (or takes `--zip`), checks the pinned SHA-256, refuses a different file, and writes the aggregate. The raw `.dta` lives in `data/raw/` and is gitignored.
 
-Within GSS, the bootstrap is not design-based, several items are on a ballot so the human n is ~2,000 rather than ~4,000, and 2022 mixed interviewer and web modes. Averaging raw Wasserstein across items with different length mixes units.
+## Repository layout
 
-Next, in order:
+```
+src/fidelitylab/
+  sampling/    IPF raking, total variation, finite-panel draws
+  data/        GSS aggregation, Census 2021 loader, item list
+  providers/   Provider protocol, mock, OpenAI-compatible client
+  simulate/    prompts (v1), SQLite cache, concurrency cap, backoff
+  metrics/     distances, steerability, question-and-persona bootstrap
+  report/      brief YAML, segment calls, HTML rendering
+  cli.py       prepare-gss | simulate | evaluate | report | demo
+data/          ONS census tables, processed GSS aggregate
+examples/      client briefs (YAML)
+results/       committed benchmark runs (Gemini, mock)
+reports/       committed client reports (Markdown + HTML)
+tests/         unit tests + checks that committed numbers reproduce
+```
 
-1. Calibrate the *answers*, not just the demographics. Post-stratifying a panel to census margins does not move a wrong opinion. A held-out set of GSS items can fit a small map from synthetic shares to human shares, and the fidelity report should show before and after.
-2. Ask for token log-probabilities where the server has them, and keep the one-letter sample as the production path.
-3. Bootstrap `vstrat` / `vpsu`, or at least scale intervals by a design effect. Happiness is closer to an effective n of 1,600 than 4,100.
-4. When a cross-tab exists, seed IPF with it. When it does not, say the total variation you could not measure.
-5. A UK opinion file under a licence that allows this kind of reuse.
-6. Only then a fine-tuned persona model. Fine-tuning without the metric above is how a synthetic audience learns to sound plausible and stay wrong.
+## Limits and next steps
 
-At 1,000 personas the interesting latency number is not the mean of one call. It is the wall time of `N × questions` at a fixed concurrency, with the cache cold, plus the fraction of calls that retry. That belongs in the same report as the fidelity table, because a client will ask what the panel cost before they ask what it means.
+**Known limits.**
+- The benchmark is US adults in 2022; the brief is England and Wales. A GSS gap is a ceiling on trust for a UK audience, not a validation of one.
+- The bootstrap is not design-based (see [Uncertainty](#how-it-works)).
+- Several items are on a ballot, so human n is ~2,000 rather than ~4,000.
+- 2022 mixed interviewer and web modes.
+- Averaging raw Wasserstein across items of different length mixes units.
+
+**Next, in order:**
+
+1. **Calibrate the answers, not just the demographics.** Post-stratifying to census margins doesn't fix a wrong opinion. Fit a small map from synthetic to human shares on held-out GSS items, and show before/after in the fidelity report.
+2. **Use token log-probabilities** where the server exposes them, keeping the one-letter sample as the production path.
+3. **Design-based intervals**: bootstrap `vstrat` / `vpsu`, or at least scale by a design effect.
+4. **Seed IPF with a cross-tab** when one exists; when it doesn't, report the total variation you couldn't measure.
+5. **UK ground truth**: British Social Attitudes or the British Election Study, once download and licence are as checkable as this GSS file.
+6. **Only then, a fine-tuned persona model.** Fine-tuning without the metric above is how a synthetic audience learns to sound plausible and stay wrong.
+
+At 1,000 personas the interesting latency number isn't one call's mean. It's the wall time of `N × Q` at fixed concurrency with a cold cache, plus the retry fraction. That belongs in the same report as the fidelity table, because a client will ask what the panel cost before they ask what it means.
+
+## License
+
+MIT (as declared in `pyproject.toml`). Data sources keep their own terms: see [`data/ons/SOURCE.md`](data/ons/SOURCE.md) for ONS and the [GSS data page](https://gss.norc.org/get-the-data/stata.html) for NORC.
